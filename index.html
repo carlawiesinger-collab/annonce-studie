@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Annonce-studie</title>
+<meta name="description" content="Tag billeder af tøj, få flotte AI-billeder og en færdig Vinted-annonce.">
+<meta name="theme-color" content="#f4f3f0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Annonce">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3f0,#0f1012);--card:light-dark(#fff,#1a1b1e);--ink:light-dark(#121316,#f2f2f2);--mute:light-dark(#696b72,#9c9ea5);--line:light-dark(#e4e2dd,#2a2c30);--acc:#2747d6;--acc2:light-dark(#e9edfd,#1b2350);--acct:light-dark(#2747d6,#b4c2ff);--warn:#c76a00}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 10px}
+.hd{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.hd h1{font-size:20px;margin:0 auto 0 0;font-weight:800}
+.dots{display:flex;gap:6px}
+.dots button,.gear{border:0;background:var(--line);color:var(--mute);font:700 13px Figtree,sans-serif;height:34px;min-width:34px;padding:0 11px;border-radius:99px;cursor:pointer}
+.dots button.on{background:var(--ink);color:var(--bg)}
+.dots button.done{background:var(--acc2);color:var(--acct)}
+.gear{padding:0;display:grid;place-items:center}
+.gear svg{width:18px;height:18px}
+main{max-width:680px;margin:0 auto;padding:4px 16px calc(120px + env(safe-area-inset-bottom))}
+.scr{display:none}.scr.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:30px;line-height:1.08;margin:10px 0 6px;font-weight:800;text-wrap:balance}
+.lead{color:var(--mute);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.shoot{display:block;position:relative;border-radius:22px;padding:22px 96px 22px 18px;background:var(--acc);color:#fff;cursor:pointer}
+.shoot strong{display:block;font-size:22px;font-weight:800}
+.shoot span{opacity:.85;font-size:15px}
+.shoot svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:62px;height:62px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg{display:flex;background:var(--line);border-radius:14px;padding:4px;gap:4px;margin-top:12px}
+.seg button{flex:1;border:0;background:none;padding:8px 6px;border-radius:10px;font:600 15px Figtree,sans-serif;color:var(--mute);cursor:pointer;min-height:44px;line-height:1.2}
+.seg button small{display:block;font-weight:500;font-size:12px}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.ph{position:relative;border-radius:16px;overflow:hidden;background:var(--line);aspect-ratio:2/3;border:0;padding:0;cursor:pointer;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .b{position:absolute;left:8px;top:8px;font:700 12px Figtree,sans-serif;background:var(--ink);color:var(--bg);padding:3px 9px;border-radius:99px}
+.ph .w{position:absolute;inset:0;display:grid;place-items:center;background:rgba(15,16,18,.5);color:#fff;font:600 14px Figtree,sans-serif;text-align:center;padding:10px}
+.ph .w i{display:block;width:26px;height:26px;margin:0 auto 8px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+.ph .w small{display:block;font-weight:500;opacity:.8}
+@keyframes sp{to{transform:rotate(1turn)}}
+.add{display:grid;place-items:center;aspect-ratio:2/3;border-radius:16px;border:2px dashed var(--line);color:var(--mute);font-weight:600;cursor:pointer;text-align:center}
+.add b{display:block;font-size:34px;line-height:1;color:var(--acct)}
+.muted{color:var(--mute);font-size:14px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input[type=text],input[type=password],select,textarea{width:100%;font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+textarea{resize:vertical;line-height:1.5}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-size:22px;color:var(--mute)}
+details[open] summary::after{content:"–"}
+.fld{position:relative;margin-top:14px}
+.fld .cp{position:absolute;right:6px;top:2px;border:0;background:var(--acc2);color:var(--acct);font:700 13px Figtree,sans-serif;padding:6px 12px;border-radius:8px;cursor:pointer;min-height:32px}
+.count{font-size:12px;color:var(--mute);text-align:right;margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.facts div{background:var(--bg);border-radius:12px;padding:8px 12px}
+.facts span{display:block;font-size:13px;color:var(--mute)}
+.facts strong{font-weight:600}
+.price{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--acc2);border-radius:16px;padding:14px 16px;margin-top:14px}
+.price strong{font-size:28px;font-weight:800;color:var(--acct);white-space:nowrap}
+.price span{font-size:14px;color:var(--mute)}
+.skel{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--line),var(--card),var(--line)) 0 0/200% 100%;animation:sh 1.2s linear infinite;margin:10px 0}
+@keyframes sh{to{background-position:-200% 0}}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--acc);color:#fff;font:700 17px Figtree,sans-serif;cursor:pointer;text-decoration:none;padding:0 16px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.soft{background:var(--acc2);color:var(--acct)}
+.btn:disabled{opacity:.45;cursor:default}
+.stack{display:grid;gap:10px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:linear-gradient(to top,var(--bg) 70%,transparent);padding:18px 16px calc(14px + env(safe-area-inset-bottom))}
+.bar .btn{max-width:648px;margin:0 auto;box-shadow:0 8px 24px rgba(39,71,214,.3)}
+.err{color:#c62828;font-size:14px;margin:8px 0 0}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sh{background:var(--card);width:100%;max-width:560px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.big{position:relative;border-radius:16px;overflow:hidden;background:var(--line);aspect-ratio:2/3;max-height:56vh;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.big img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.big .b{position:absolute;left:10px;top:10px;font:700 13px Figtree,sans-serif;background:rgba(0,0,0,.65);color:#fff;padding:4px 10px;border-radius:99px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.done{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}
+.done img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block}
+.setup ol{padding-left:20px;margin:8px 0}
+.setup li{margin:6px 0}
+.setup a{color:var(--acct);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){.scr.on,.sh{animation:none}.ph .w i,.skel{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="hd"><h1>Annonce-studie</h1><nav class="dots" id="dots"><button data-s="0" class="on">1</button><button data-s="1">2</button><button data-s="2">3</button></nav><button class="gear" id="gear" aria-label="Indstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+<main>
+<section class="scr" id="sk">
+<h2>Kom i gang</h2>
+<p class="lead">Appen bruger OpenAI til billeder og tekst. Du betaler selv OpenAI pr. billede.</p>
+<div class="card setup">
+<ol>
+<li>Gå til <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a> og log ind.</li>
+<li>Tryk <b>Create new secret key</b> og kopiér nøglen.</li>
+<li>Sæt penge ind under <a href="https://platform.openai.com/settings/organization/billing" target="_blank" rel="noopener">Billing</a>, fx 50 kr.</li>
+<li>Sæt nøglen ind her.</li>
+</ol>
+<label for="key">OpenAI-nøgle</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-...">
+<label for="qual">Billedkvalitet</label>
+<select id="qual"><option value="medium">Normal, ca. 0,50–1 kr. pr. billede</option><option value="high">Høj, ca. 2 kr. pr. billede</option></select>
+<button class="btn" id="saveKey" style="margin-top:16px">Gem og start</button>
+<p class="err" id="kerr" hidden></p>
+<p class="muted" style="margin-top:12px">Nøglen gemmes kun på denne telefon og sendes kun til OpenAI.</p>
+</div>
+</section>
+
+<section class="scr" id="s0">
+<h2>Tag billederne</h2>
+<p class="lead">AI laver et flot, lyst billede af præcis din vare. Forside først, så bagside, mærkat og detaljer.</p>
+<label class="shoot" for="cam"><strong>Tag billeder</strong><span>Eller vælg fra kamerarulle</span>
+<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"><path d="M8 22a4 4 0 0 1 4-4h8l4-6h16l4 6h8a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z"/><circle cx="32" cy="34" r="10"/></svg>
+<input id="cam" type="file" accept="image/*" multiple></label>
+<div class="seg" id="style" role="group" aria-label="Billedstil">
+<button data-v="lys" class="on">Bedre lys<small>Samme sted, dagslys</small></button>
+<button data-v="studie">Studie<small>Lys, ren flade</small></button>
+</div>
+<div class="grid" id="grid"></div>
+<p class="muted" id="hint">Tryk på et billede for at sammenligne med originalen eller lave en ny version.</p>
+</section>
+
+<section class="scr" id="s1">
+<h2>Annoncen</h2>
+<p class="lead">AI ser på billederne og læser mærkatet. Ret det du vil.</p>
+<details class="card">
+<summary>Det AI ikke kan se</summary>
+<div class="row">
+<div><label for="brand">Mærke</label><input id="brand" type="text" placeholder="Læses fra mærkat"></div>
+<div><label for="size">Størrelse</label><input id="size" type="text" placeholder="Læses fra mærkat"></div>
+</div>
+<label for="cond">Stand</label>
+<select id="cond"><option value="">Lad AI vurdere</option><option>Ny med prismærke</option><option>Ny uden prismærke</option><option>Meget god</option><option>God</option><option>Tilfredsstillende</option></select>
+<label for="notes">Fejl, mål eller andet</label>
+<textarea id="notes" rows="2" placeholder="Fx brugt 3 gange, lille plet på ærmet, brystmål 55 cm"></textarea>
+<button class="btn soft" id="rewrite" style="margin-top:14px">Skriv igen</button>
+</details>
+<div class="card">
+<div id="load"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel"></div><div class="skel" style="width:80%"></div><p class="muted">Skriver annonce…</p></div>
+<div id="res" hidden>
+<div class="fld" style="margin-top:0"><label for="title">Overskrift</label><input id="title" type="text" maxlength="60"><button class="cp" data-c="title">Kopiér</button></div>
+<div class="fld"><label for="desc">Beskrivelse</label><textarea id="desc" rows="10"></textarea><button class="cp" data-c="desc">Kopiér</button><div class="count" id="dc"></div></div>
+<div class="price" id="price" hidden><div><span>Prisforslag</span><br><strong id="pr"></strong></div><span id="prw" style="text-align:right;max-width:55%"></span></div>
+<div class="facts" id="facts"></div>
+</div>
+<p class="err" id="err" hidden></p>
+</div>
+</section>
+
+<section class="scr" id="s2">
+<h2>Klar til Vinted</h2>
+<p class="lead">Tre tryk, så er den oppe.</p>
+<div class="done" id="thumbs"></div>
+<div class="stack">
+<button class="btn" id="save">1 · Gem billeder</button>
+<button class="btn alt" id="cpT">2 · Kopiér overskrift</button>
+<button class="btn alt" id="cpD">3 · Kopiér beskrivelse</button>
+</div>
+<p class="muted" style="margin-top:14px">Vælg "Gem billeder" i menuen. Virker det ikke, så hold fingeren på et billede og vælg Føj til Fotos.</p>
+<button class="btn alt" id="reset" style="margin-top:20px">Ny annonce</button>
+</section>
+</main>
+<div class="bar"><button class="btn" id="next" disabled>Tag mindst ét billede</button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Billede">
+<div class="sh">
+<div class="big" id="big"><img id="bigImg" alt="Valgt billede"><span class="b" id="bigB">Hold for original</span></div>
+<div class="two"><button class="btn soft" id="again">Ny version</button><button class="btn alt" id="useOrig">Brug original</button></div>
+<div class="two"><button class="btn alt" id="cover">Gør til forside</button><button class="btn alt" id="del">Slet</button></div>
+<button class="btn" id="close" style="margin-top:10px">Færdig</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const API='https://api.openai.com/v1';
+const IMG_MODELS=['gpt-image-1.5','gpt-image-1'];
+const TXT_MODELS=['gpt-5-mini','gpt-4.1-mini','gpt-4o-mini'];
+const LS='annonce-studie';
+const photos=[],queue=[];
+let st={},step=0,written=false,writing=false,edit=null,running=0,style='lys';
+try{st=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const keep=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}};
+
+function toast(t,ms=2000){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)}
+const toBlob=(c,q=.9)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+
+async function prep(file,max){
+  const bmp=await createImageBitmap(file);
+  const s=Math.min(1,max/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+  c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();
+  return toBlob(c,.9);
+}
+
+function apiError(r,j){
+  const m=j?.error?.message||'',c=j?.error?.code||'';
+  if(r.status===401)return 'Nøglen virker ikke. Tjek den under indstillinger.';
+  if(c==='insufficient_quota'||/quota|billing/i.test(m))return 'Ingen penge på OpenAI-kontoen. Sæt penge ind under Billing.';
+  if(r.status===429)return 'OpenAI har travlt. Prøv igen om lidt.';
+  if(/verif/i.test(m))return 'OpenAI kræver at din organisation er verificeret for billed-AI. Se platform.openai.com.';
+  if(/safety|moderation/i.test(m))return 'OpenAI afviste billedet. Prøv et andet.';
+  return 'Fejl fra OpenAI: '+m.slice(0,120);
+}
+async function call(path,opt){
+  const r=await fetch(API+path,{...opt,headers:{Authorization:'Bearer '+st.key,...(opt?.headers||{})}});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const e=new Error(apiError(r,j));e.raw=j?.error?.message||'';throw e}
+  return j;
+}
+async function pickModels(){
+  if(st.img&&st.txt)return;
+  const j=await call('/models');const have=new Set((j.data||[]).map(m=>m.id));
+  st.img=IMG_MODELS.find(m=>have.has(m))||IMG_MODELS.at(-1);
+  st.txt=TXT_MODELS.find(m=>have.has(m))||TXT_MODELS.at(-1);keep();
+}
+
+const STYLES={
+  lys:'Keep the same surface and setting as the input photo, but relight it as if shot next to a big window in soft, neutral daylight: neutral white balance with no yellow or orange cast, bright and even, gentle soft shadows. The floor or surface keeps its real material but looks clean, calm and natural, not saturated.',
+  studie:'Place it as a clean flat-lay on a plain light off-white surface with soft, neutral studio daylight and a very soft natural shadow, like a premium resale or e-commerce photo.'
+};
+const EDIT=s=>`Professional product photo of the EXACT same item shown in the input photo, for a second-hand listing on Vinted.
+The item must stay 100% identical and honest: same shape, cut, proportions, color, fabric and knit texture, quilting, seams, zippers, pulls, buttons, logos, patches, labels and any wear or flaws. Do not add, remove, redesign or improve anything on the item. Do not change the color of the item.
+${STYLES[s]}
+Straighten and center the item so the whole item is visible with a little margin, neatly laid out, sharp focus, true-to-life colors, high detail. Portrait framing. No text, no props, no people, no watermark.`;
+
+async function enhance(p){
+  await pickModels();
+  const fd=new FormData();
+  fd.append('model',st.img);fd.append('image',p.src,'foto.jpg');fd.append('prompt',EDIT(p.style));
+  fd.append('size','1024x1536');fd.append('quality',st.qual||'medium');fd.append('n','1');
+  const tries=[['input_fidelity','high'],null];
+  for(const t of tries){
+    const f=new FormData();for(const [k,v] of fd.entries())f.append(k,v);if(t)f.append(...t);
+    try{const j=await call('/images/edits',{method:'POST',body:f});const b=j.data?.[0]?.b64_json;if(!b)throw new Error('Intet billede fra OpenAI');return await (await fetch('data:image/png;base64,'+b)).blob()}
+    catch(e){if(t&&/input_fidelity/i.test(e.raw||''))continue;throw e}
+  }
+}
+
+async function process(p){
+  p.status='ai';p.err='';draw();
+  try{
+    const png=await enhance(p);
+    const bmp=await createImageBitmap(png),c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);
+    if(p.aiUrl)URL.revokeObjectURL(p.aiUrl);
+    p.aiBlob=await toBlob(c,.93);p.aiUrl=URL.createObjectURL(p.aiBlob);p.useAi=true;p.status='done';
+  }catch(e){p.status=p.aiUrl?'done':'err';p.err=e.message;toast(e.message,4000)}
+  draw();if(edit===p)showBig();
+}
+function pump(){while(running<2&&queue.length){const p=queue.shift();running++;process(p).finally(()=>{running--;pump()})}}
+
+async function addFiles(files){
+  for(const f of files){
+    const p={status:'load',style};photos.push(p);draw();
+    try{p.src=await prep(f,1536);p.srcUrl=URL.createObjectURL(p.src);queue.push(p)}catch(e){p.status='err';p.err='Kunne ikke læse billedet'}
+  }
+  written=false;draw();pump();
+}
+const cur=p=>p.useAi&&p.aiUrl?p.aiUrl:p.srcUrl;
+const curBlob=p=>p.useAi&&p.aiBlob?p.aiBlob:p.src;
+
+function draw(){
+  const g=$('#grid');g.textContent='';
+  photos.forEach((p,i)=>{
+    const b=document.createElement('button');b.className='ph';b.type='button';b.setAttribute('aria-label','Billede '+(i+1));
+    const u=cur(p);if(u){const im=document.createElement('img');im.src=u;im.alt='';b.append(im)}
+    const t=document.createElement('span');t.className='b';t.textContent=i===0?'Forside':(p.useAi&&p.aiUrl?'AI':'Original');b.append(t);
+    if(p.status==='ai'||p.status==='load'){const w=document.createElement('div');w.className='w';const d=document.createElement('div'),ic=document.createElement('i'),sm=document.createElement('small');sm.textContent='ca. 30–60 sek';d.append(ic,p.status==='ai'?'AI laver billedet':'Indlæser',sm);w.append(d);b.append(w)}
+    if(p.status==='err'){const w=document.createElement('div');w.className='w';w.textContent=(p.err||'Fejl')+' Tryk for at prøve igen.';b.append(w)}
+    b.onclick=()=>{if(p.status==='err'&&p.src){queue.push(p);pump()}else if(p.status==='done')openSheet(p)};
+    g.append(b);
+  });
+  if(photos.length){const a=document.createElement('label');a.className='add';a.htmlFor='cam';a.innerHTML='<div><b>+</b>Flere</div>';g.append(a)}
+  $('#hint').hidden=!photos.some(p=>p.status==='done');
+  bar();
+}
+
+function bar(){
+  const n=$('#next');
+  if(step<0){n.disabled=false;n.textContent='Gem og start';n.style.display='none';return}
+  n.style.display='';
+  const busy=photos.some(p=>p.status==='ai'||p.status==='load'),ready=photos.some(p=>p.status==='done');
+  if(step===0){n.disabled=!ready||busy;n.textContent=!photos.length?'Tag mindst ét billede':busy?'AI arbejder…':'Næste: skriv annonce'}
+  else if(step===1){n.disabled=writing||!written;n.textContent=writing?'Skriver…':'Næste: læg op'}
+  else{n.disabled=false;n.textContent='Åbn Vinted'}
+  document.querySelectorAll('#dots button').forEach((b,i)=>{b.classList.toggle('on',i===step);b.classList.toggle('done',i<step)});
+}
+
+function go(s){
+  step=s;const id=s<0?'sk':'s'+s;
+  document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));scrollTo({top:0});
+  if(s===1&&!written&&!writing)write();
+  if(s===2){const t=$('#thumbs');t.textContent='';photos.filter(cur).forEach((p,i)=>{const im=document.createElement('img');im.src=cur(p);im.alt='Billede '+(i+1);t.append(im)})}
+  bar();
+}
+$('#next').onclick=()=>{if(step<2)go(step+1);else{const a=document.createElement('a');a.href='https://www.vinted.dk/items/new';a.target='_blank';a.rel='noopener';a.click()}};
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!st.key)return;const s=+b.dataset.s;if(s>0&&!photos.some(p=>p.status==='done'))return toast('Tag billeder først');go(s)};
+$('#gear').onclick=()=>{$('#key').value=st.key||'';$('#qual').value=st.qual||'medium';go(-1)};
+$('#cam').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+$('#style').onclick=e=>{const b=e.target.closest('button');if(!b)return;style=b.dataset.v;document.querySelectorAll('#style button').forEach(x=>x.classList.toggle('on',x===b))};
+
+$('#saveKey').onclick=async()=>{
+  const k=$('#key').value.trim(),er=$('#kerr');er.hidden=true;
+  if(!/^sk-/.test(k)){er.textContent='Nøglen skal starte med sk-';er.hidden=false;return}
+  const b=$('#saveKey');b.disabled=true;b.textContent='Tjekker nøglen…';
+  st.key=k;st.qual=$('#qual').value;st.img=st.txt=null;
+  try{await pickModels();keep();toast('Klar');go(0)}catch(e){st.key=null;er.textContent=e.message;er.hidden=false}
+  b.disabled=false;b.textContent='Gem og start';
+};
+
+function showBig(){if(!edit)return;$('#bigImg').src=cur(edit);$('#useOrig').textContent=edit.useAi?'Brug original':'Brug AI-billede';$('#useOrig').disabled=!edit.aiUrl;$('#again').disabled=edit.status==='ai';$('#again').textContent=edit.status==='ai'?'Laver ny…':'Ny version'}
+function openSheet(p){edit=p;showBig();$('#cover').disabled=photos[0]===p;$('#sheet').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');edit=null;draw()}
+const big=$('#big');
+big.onpointerdown=()=>{if(!edit)return;$('#bigImg').src=edit.srcUrl;$('#bigB').textContent='Original'};
+const back=()=>{if(edit){$('#bigImg').src=cur(edit);$('#bigB').textContent='Hold for original'}};
+big.onpointerup=back;big.onpointerleave=back;big.onpointercancel=back;
+$('#again').onclick=()=>{edit.style=style;queue.push(edit);pump();showBig();toast('Laver en ny version')};
+$('#useOrig').onclick=()=>{edit.useAi=!edit.useAi;written=false;showBig()};
+$('#cover').onclick=()=>{photos.splice(photos.indexOf(edit),1);photos.unshift(edit);written=false;toast('Sat som forside');closeSheet()};
+$('#del').onclick=()=>{photos.splice(photos.indexOf(edit),1);written=false;closeSheet()};
+$('#close').onclick=closeSheet;
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
+
+const TEXT=`Du er Danmarks bedste Vinted-sælger og skriver annoncer der sælger hurtigt. Se på billederne og sælgerens oplysninger.
+Regler:
+- titel: højst 55 tegn. Rækkefølge: mærke, model/type, farve, størrelse. Ingen emojis, ingen versaler, ingen fyldord.
+- beskrivelse: dansk, professionel og venlig, korte linjer der er lette at læse på mobil:
+  1) én sætning om hvad det er og hvorfor den er god
+  2) punktliste med "• " for Mærke, Størrelse, Farve, Materiale, Stand (kun det du ved)
+  3) ærlig linje om stand og fejl der ses eller nævnes
+  4) mål hvis sælgeren har givet dem
+  5) "Sendes hurtigt og godt pakket. Skriv endelig hvis du har spørgsmål."
+  Højst 700 tegn. Ingen emojis.
+- sogeord: 6-8 hashtags som købere søger på, små bogstaver.
+- Gæt aldrig mærke, størrelse eller materiale du ikke kan se eller har fået oplyst; lad feltet være "".
+- stand: en af Ny med prismærke, Ny uden prismærke, Meget god, God, Tilfredsstillende.
+- pris_fra og pris_til: realistisk salgspris på Vinted Danmark i kr. for denne vare i denne stand, og pris_grund på højst 8 ord.
+Svar kun med JSON: {"titel":"","beskrivelse":"","sogeord":"","maerke":"","stoerrelse":"","farve":"","materiale":"","stand":"","kategori":"","pris_fra":0,"pris_til":0,"pris_grund":""}`;
+
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function write(){
+  const err=$('#err');err.hidden=true;writing=true;$('#load').hidden=false;$('#res').hidden=true;bar();
+  try{
+    await pickModels();
+    const ready=photos.filter(p=>p.src).slice(0,5);
+    const content=[{type:'text',text:TEXT+`\n\nSælgerens oplysninger:\nMærke: ${$('#brand').value||'ikke oplyst'}\nStørrelse: ${$('#size').value||'ikke oplyst'}\nStand: ${$('#cond').value||'vurdér ud fra billederne'}\nAndet: ${$('#notes').value||'intet'}`}];
+    for(const p of ready)content.push({type:'image_url',image_url:{url:await b64(p.src)}});
+    const j=await call('/chat/completions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:st.txt,messages:[{role:'user',content}],response_format:{type:'json_object'}})});
+    const r=JSON.parse(j.choices?.[0]?.message?.content||'{}');
+    $('#title').value=r.titel||'';
+    $('#desc').value=(r.beskrivelse||'')+(r.sogeord?'\n\n'+r.sogeord:'');
+    if(!$('#brand').value&&r.maerke)$('#brand').value=r.maerke;
+    if(!$('#size').value&&r.stoerrelse)$('#size').value=r.stoerrelse;
+    const f=$('#facts');f.textContent='';
+    [['Kategori',r.kategori],['Mærke',r.maerke],['Størrelse',r.stoerrelse],['Stand',r.stand],['Farve',r.farve],['Materiale',r.materiale]].forEach(([k,v])=>{if(!v)return;const d=document.createElement('div'),s=document.createElement('span'),x=document.createElement('strong');s.textContent=k;x.textContent=v;d.append(s,x);f.append(d)});
+    const a=Math.round(+r.pris_fra||0),b=Math.round(+r.pris_til||0);
+    $('#price').hidden=!(a>0&&b>0);$('#pr').textContent=a+'–'+b+' kr.';$('#prw').textContent=(r.pris_grund?r.pris_grund+'. ':'')+'Et skøn, tjek solgte varer på Vinted.';
+    count();written=true;$('#res').hidden=false;
+  }catch(e){err.textContent=e.message||'Det lykkedes ikke. Tryk Skriv igen.';err.hidden=false}
+  writing=false;$('#load').hidden=true;bar();
+}
+$('#rewrite').onclick=()=>{written=false;write()};
+function count(){$('#dc').textContent=$('#desc').value.length+' tegn'}
+$('#desc').oninput=count;
+
+async function copy(id){
+  const el=$('#'+id),v=el.value;if(!v)return toast('Intet at kopiere endnu');
+  try{await navigator.clipboard.writeText(v);toast('Kopieret')}
+  catch(e){el.focus();el.select();try{document.execCommand('copy');toast('Kopieret')}catch(x){toast('Markeret, tryk Kopiér')}}
+}
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>copy(b.dataset.c));
+$('#cpT').onclick=()=>copy('title');$('#cpD').onclick=()=>copy('desc');
+
+$('#save').onclick=async()=>{
+  const list=photos.filter(cur);if(!list.length)return toast('Ingen billeder endnu');
+  const files=list.map((p,i)=>new File([curBlob(p)],`vinted-${i+1}.jpg`,{type:'image/jpeg'}));
+  if(navigator.canShare?.({files})){try{await navigator.share({files});return}catch(e){if(e.name==='AbortError')return}}
+  files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()});
+  toast(files.length+' billeder gemt');
+};
+$('#reset').onclick=()=>{photos.length=0;queue.length=0;written=false;for(const k of ['brand','size','cond','notes','title','desc'])$('#'+k).value='';$('#res').hidden=true;go(0);draw()};
+
+go(st.key?0:-1);draw();
+}
+</script>
+</body>
+</html>
